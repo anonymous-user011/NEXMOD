@@ -10,10 +10,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
+:root{
   --bg:#100d16;--panel:#1b1525;--panel2:#241b32;
   --purple:#8755d9;--light:#b58aff;--text:#fff;
-  --muted:#a99abf;--line:#38294c;
+  --muted:#a99abf;--line:#38294c
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(135deg,var(--purple),#4d287e);
   box-shadow:0 0 25px #8755d944;font-size:23px
 }
-.nav-links{display:flex;align-items:center;gap:28px;color:var(--muted);font-size:14px}
+.nav-links{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:14px}
 .nav-links a:hover{color:white}
 .btn{
   border:0;color:white;background:linear-gradient(135deg,var(--purple),#6338a7);
@@ -49,6 +49,12 @@ a{color:inherit;text-decoration:none}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
 .btn:disabled{opacity:.6;cursor:wait;transform:none}
 .btn-outline{background:transparent;border:1px solid var(--line);box-shadow:none}
+.cart-nav{position:relative;white-space:nowrap}
+.cart-count{
+  display:inline-grid;place-items:center;min-width:20px;height:20px;
+  padding:0 5px;margin-left:5px;border-radius:20px;
+  background:#fff;color:#6338a7;font-size:11px;font-weight:900
+}
 
 .hero{min-height:460px;display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:75px;padding-bottom:75px}
 .hero-content{max-width:620px}
@@ -126,7 +132,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 }
 .modal-bg.show{display:flex}
 .modal{
-  width:min(520px,100%);max-height:90vh;overflow:auto;padding:25px;
+  width:min(560px,100%);max-height:90vh;overflow:auto;padding:25px;
   border:1px solid var(--line);border-radius:17px;background:#1b1525;box-shadow:0 25px 90px #0009
 }
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
@@ -151,6 +157,41 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   padding:13px;border:1px solid #8755d955;border-radius:10px;
   background:#8755d915;color:#d9c5fa;font-size:13px;line-height:1.6;margin:15px 0
 }
+
+/* CARRINHO */
+.cart-empty{text-align:center;padding:35px 15px}
+.cart-empty .empty-icon{font-size:45px;margin-bottom:15px}
+.cart-empty p{color:var(--muted);font-size:14px;line-height:1.7;margin:8px 0 20px}
+.cart-item{
+  display:flex;align-items:center;gap:13px;padding:15px 0;
+  border-bottom:1px solid var(--line)
+}
+.cart-thumb{
+  width:70px;height:65px;flex-shrink:0;border-radius:9px;overflow:hidden;
+  display:grid;place-items:center;background:#100d16;color:var(--light);font-size:25px;font-weight:bold
+}
+.cart-thumb img{width:100%;height:100%;object-fit:contain}
+.cart-info{flex:1;min-width:0}
+.cart-info b{display:block;font-size:14px;overflow-wrap:anywhere;margin-bottom:5px}
+.cart-info small{color:var(--muted);font-size:12px}
+.cart-subtotal{font-size:13px;color:var(--light);font-weight:bold;margin-top:5px}
+.quantity{display:flex;align-items:center;gap:9px;margin-top:9px}
+.quantity button{
+  width:27px;height:27px;border-radius:7px;border:1px solid var(--line);
+  background:#241b32;color:white;font-weight:bold
+}
+.quantity span{font-size:13px;min-width:14px;text-align:center}
+.remove-item{border:0;background:transparent;color:#d58a9a;font-size:19px;padding:5px}
+.cart-summary{padding-top:18px;margin-top:8px}
+.summary-line{display:flex;justify-content:space-between;gap:15px;margin:10px 0;color:var(--muted);font-size:14px}
+.summary-total{
+  display:flex;justify-content:space-between;gap:15px;padding-top:15px;
+  border-top:1px solid var(--line);font-size:18px;font-weight:bold
+}
+.summary-total strong{color:var(--light)}
+.cart-actions{display:flex;gap:10px;margin-top:20px}
+.cart-actions button{flex:1}
+.cart-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:15px}
 
 /* EDITOR DE IMAGEM */
 .image-editor{margin-top:16px;padding:14px;background:#100d16;border:1px solid var(--line);border-radius:12px}
@@ -205,11 +246,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 @media(max-width:580px){
   .wrap{width:calc(100% - 28px)}
   .nav{min-height:65px}
-  .nav-links{gap:12px;font-size:12px}
+  .nav-links{gap:8px;font-size:12px}
   .nav-links a:nth-child(3){display:none}
   .brand{font-size:17px}
   .brand-icon{width:34px;height:34px}
-  .nav .btn{padding:9px 11px;font-size:11px}
+  .nav .btn{padding:9px 10px;font-size:11px}
   .hero{padding-top:55px;flex-direction:column;align-items:flex-start}
   .hero-art{align-self:center}
   .hero h1{font-size:42px}
@@ -222,6 +263,9 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   .admin-cards{grid-template-columns:1fr}
   .admin-main{padding:15px}
   .modal{padding:18px}
+  .cart-item{gap:9px}
+  .cart-thumb{width:58px;height:58px}
+  .cart-actions{flex-direction:column}
 }
 </style>
 </head>
@@ -231,7 +275,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="wrap nav">
     <a class="brand" href="#"><span class="brand-icon">N</span><span>NEXMOD</span></a>
     <nav class="nav-links">
-      <a href="#">Início</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a>
+      <a href="#">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <button class="btn btn-outline cart-nav" onclick="openCart()">🛒 Carrinho <span class="cart-count" id="cart-count">0</span></button>
       <button class="btn" onclick="openAdminLogin()">Área Admin</button>
     </nav>
   </div>
@@ -305,7 +352,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           <select id="new-cat"><option value="Mods">Mods</option><option value="Gráficos">Gráficos</option><option value="Utilitários">Utilitários</option></select>
         </div>
         <div class="field"><label>Descrição</label><textarea id="new-desc" placeholder="Descreva o produto..."></textarea></div>
-
         <div class="field">
           <label>Imagem do produto (opcional)</label>
           <input id="new-image" type="file" accept="image/png,image/jpeg,image/webp">
@@ -325,7 +371,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
             <button class="btn btn-outline" type="button" onclick="resetImageEditor()">Restaurar enquadramento</button>
             <button class="btn btn-outline" type="button" onclick="removeSelectedImage()">Remover foto</button>
           </div>
-          <p class="editor-tip">Dica: por padrão, a foto inteira aparece. Aumente o zoom e arraste a imagem para escolher o enquadramento desejado.</p>
+          <p class="editor-tip">Por padrão, a foto inteira aparece. Aumente o zoom e arraste a imagem para escolher o enquadramento desejado.</p>
           <p class="preview-label">Prévia: esta será a imagem exibida no produto.</p>
         </div>
 
@@ -336,7 +382,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
       <div id="orders-admin" class="hidden">
         <h3>Gerenciamento de pedidos</h3>
-        <div class="notice">O gerenciamento de pedidos será conectado na próxima etapa. O checkout e os pagamentos ainda não estão ativos.</div>
+        <div class="notice">O gerenciamento de pedidos e os pagamentos ainda serão implementados.</div>
       </div>
     </div>
   </div>
@@ -358,37 +404,50 @@ const SUPABASE_URL="https://fzqqhvdvsihjdbyeycjp.supabase.co";
 const SUPABASE_KEY="sb_publishable_R1I4v4bJGbhDl6AQ1vPjyw_QtNRFxxl";
 const IMAGE_BUCKET="product-images";
 const MAX_IMAGE_SIZE=5*1024*1024;
+const CART_STORAGE_KEY="nexmod_cart_v1";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let products=[];
 let currentFilter="Todos";
 let selectedProduct=null;
 let currentUser=null;
+let cart=loadCart();
 
-/* ESTADO DO EDITOR */
-let editorImage=null;
-let editorOffsetX=0;
-let editorOffsetY=0;
-let editorZoom=1;
-let dragging=false;
-let dragStartX=0;
-let dragStartY=0;
-let dragOriginX=0;
-let dragOriginY=0;
-
-const money=value=>Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-
+function loadCart(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");
+    return Array.isArray(saved)?saved:[];
+  }catch(error){return []}
+}
+function saveCart(){
+  localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart));
+  updateCartCount();
+}
+function money(value){
+  return Number(value).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function cartQuantity(){
+  return cart.reduce((total,item)=>total+item.quantity,0);
+}
+function cartTotal(){
+  return cart.reduce((total,item)=>total+(Number(item.price)*item.quantity),0);
+}
+function updateCartCount(){
+  const count=document.getElementById("cart-count");
+  if(count)count.textContent=cartQuantity();
+}
 function esc(value){
   return String(value??"").replace(/[&<>"']/g,char=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[char]));
 }
-
 function showModal(html){
   document.getElementById("modal").innerHTML=html;
   document.getElementById("modal-bg").classList.add("show");
 }
-function closeModal(){document.getElementById("modal-bg").classList.remove("show")}
+function closeModal(){
+  document.getElementById("modal-bg").classList.remove("show");
+}
 
 function productArtwork(product){
   const hasImage=!!product.image_url;
@@ -446,14 +505,118 @@ function openProduct(id){
     <p class="muted" style="margin-top:15px">${esc(selectedProduct.description)}</p>
     <div class="product-foot">
       <div class="price">${money(selectedProduct.price)}<small>pagamento único</small></div>
-      <button class="btn" onclick="checkout()">Continuar para compra</button>
+      <button class="btn" onclick="addToCart('${esc(selectedProduct.id)}')">🛒 Adicionar ao carrinho</button>
     </div>`);
 }
 
-function checkout(){
+/* FUNÇÕES DO CARRINHO */
+function addToCart(id){
+  const product=products.find(item=>String(item.id)===String(id));
+  if(!product){alert("Produto não encontrado.");return;}
+
+  const existing=cart.find(item=>String(item.id)===String(id));
+  if(existing){
+    existing.quantity+=1;
+  }else{
+    cart.push({
+      id:product.id,
+      name:product.name,
+      price:Number(product.price),
+      image_url:product.image_url||null,
+      quantity:1
+    });
+  }
+
+  saveCart();
+  closeModal();
+  openCart();
+}
+
+function changeCartQuantity(id,change){
+  const item=cart.find(product=>String(product.id)===String(id));
+  if(!item)return;
+
+  item.quantity+=change;
+  if(item.quantity<=0){
+    cart=cart.filter(product=>String(product.id)!==String(id));
+  }
+  saveCart();
+  openCart();
+}
+
+function removeCartItem(id){
+  cart=cart.filter(item=>String(item.id)!==String(id));
+  saveCart();
+  openCart();
+}
+
+function clearCart(){
+  if(!cart.length)return;
+  if(!confirm("Deseja remover todos os produtos do carrinho?"))return;
+  cart=[];
+  saveCart();
+  openCart();
+}
+
+function openCart(){
+  updateCartCount();
+
+  if(!cart.length){
+    showModal(`
+      <div class="modal-head"><h2>Meu carrinho</h2><button class="close" onclick="closeModal()">✕</button></div>
+      <div class="cart-empty">
+        <div class="empty-icon">🛒</div>
+        <h3>Seu carrinho está vazio</h3>
+        <p>Explore nosso catálogo e adicione os produtos que deseja comprar.</p>
+        <button class="btn" onclick="closeModal();document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Explorar produtos</button>
+      </div>`);
+    return;
+  }
+
+  const itemsHTML=cart.map(item=>`
+    <div class="cart-item">
+      <div class="cart-thumb">
+        ${item.image_url?`<img src="${esc(item.image_url)}" alt="">`:"N"}
+      </div>
+      <div class="cart-info">
+        <b>${esc(item.name)}</b>
+        <small>${money(item.price)} por unidade</small>
+        <div class="cart-subtotal">${money(item.price*item.quantity)}</div>
+        <div class="quantity">
+          <button onclick="changeCartQuantity('${esc(item.id)}',-1)">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="changeCartQuantity('${esc(item.id)}',1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" title="Remover produto" onclick="removeCartItem('${esc(item.id)}')">✕</button>
+    </div>`).join("");
+
   showModal(`
-    <div class="modal-head"><h2>Compra em preparação</h2><button class="close" onclick="closeModal()">✕</button></div>
-    <div class="notice">O catálogo já está conectado ao banco de dados. O checkout e o pagamento Pix serão implementados em uma próxima etapa. Nenhum pagamento está sendo realizado nesta versão.</div>`);
+    <div class="modal-head"><h2>Meu carrinho 🛒</h2><button class="close" onclick="closeModal()">✕</button></div>
+    <div>${itemsHTML}</div>
+    <div class="cart-summary">
+      <div class="summary-line"><span>Quantidade de itens</span><span>${cartQuantity()}</span></div>
+      <div class="summary-total"><span>Total</span><strong>${money(cartTotal())}</strong></div>
+    </div>
+    <div class="cart-actions">
+      <button class="btn btn-outline" onclick="closeModal();document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Continuar comprando</button>
+      <button class="btn" onclick="finishCart()">Finalizar compra</button>
+    </div>
+    <p class="cart-note">O pagamento ainda não está ativo. Nenhuma cobrança será realizada nesta etapa.</p>
+    <button class="chip" style="margin-top:14px" onclick="clearCart()">Esvaziar carrinho</button>`);
+}
+
+function finishCart(){
+  showModal(`
+    <div class="modal-head"><h2>Finalizar compra</h2><button class="close" onclick="closeModal()">✕</button></div>
+    <div class="notice">
+      Seu carrinho está pronto! O próximo passo será conectar a finalização do pedido ao sistema de pagamentos Pix.
+      <br><br>
+      <b>Total da compra: ${money(cartTotal())}</b>
+      <br><br>
+      Ainda não é possível realizar pagamentos nesta versão. Seus produtos continuam salvos no carrinho.
+    </div>
+    <button class="btn" style="width:100%" onclick="openCart()">Voltar ao carrinho</button>`);
 }
 
 /* LOGIN ADMINISTRATIVO */
@@ -519,10 +682,15 @@ function renderAdmin(){
 }
 
 /* EDITOR DE IMAGEM */
+let editorImage=null;
+let editorOffsetX=0,editorOffsetY=0,editorZoom=1;
+let dragging=false,dragStartX=0,dragStartY=0,dragOriginX=0,dragOriginY=0;
+
 const imageInput=document.getElementById("new-image");
 const imageCanvas=document.getElementById("image-canvas");
 const ctx=imageCanvas.getContext("2d");
 const zoomInput=document.getElementById("image-zoom");
+const canvasWrap=document.getElementById("canvas-wrap");
 
 imageInput.addEventListener("change",()=>{
   const file=imageInput.files[0];
@@ -530,60 +698,40 @@ imageInput.addEventListener("change",()=>{
 
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
     alert("Formato inválido. Use JPG, PNG ou WEBP.");
-    imageInput.value="";
-    clearImageEditor();
-    return;
+    imageInput.value="";clearImageEditor();return;
   }
   if(file.size>MAX_IMAGE_SIZE){
     alert("A imagem ultrapassa o limite de 5 MB.");
-    imageInput.value="";
-    clearImageEditor();
-    return;
+    imageInput.value="";clearImageEditor();return;
   }
 
   const objectUrl=URL.createObjectURL(file);
   const img=new Image();
-
   img.onload=()=>{
-    editorImage=img;
-    editorZoom=1;
-    editorOffsetX=0;
-    editorOffsetY=0;
+    editorImage=img;editorZoom=1;editorOffsetX=0;editorOffsetY=0;
     zoomInput.value="1";
     document.getElementById("zoom-value").textContent="1.0x";
     document.getElementById("image-editor").classList.remove("hidden");
-    drawEditorImage();
-    URL.revokeObjectURL(objectUrl);
+    drawEditorImage();URL.revokeObjectURL(objectUrl);
   };
-
   img.onerror=()=>{
     alert("Não foi possível abrir essa imagem.");
-    URL.revokeObjectURL(objectUrl);
-    imageInput.value="";
-    clearImageEditor();
+    URL.revokeObjectURL(objectUrl);imageInput.value="";clearImageEditor();
   };
-
   img.src=objectUrl;
 });
 
 function drawEditorImage(){
   if(!editorImage)return;
-
-  const width=imageCanvas.width;
-  const height=imageCanvas.height;
-
+  const width=imageCanvas.width,height=imageCanvas.height;
   ctx.clearRect(0,0,width,height);
-  ctx.fillStyle="#100d16";
-  ctx.fillRect(0,0,width,height);
-
+  ctx.fillStyle="#100d16";ctx.fillRect(0,0,width,height);
   const baseScale=Math.min(width/editorImage.width,height/editorImage.height);
   const scale=baseScale*editorZoom;
   const drawWidth=editorImage.width*scale;
   const drawHeight=editorImage.height*scale;
-
   const x=(width-drawWidth)/2+editorOffsetX;
   const y=(height-drawHeight)/2+editorOffsetY;
-
   ctx.drawImage(editorImage,x,y,drawWidth,drawHeight);
 }
 
@@ -595,57 +743,38 @@ zoomInput.addEventListener("input",()=>{
 
 function resetImageEditor(){
   if(!editorImage)return;
-  editorZoom=1;
-  editorOffsetX=0;
-  editorOffsetY=0;
+  editorZoom=1;editorOffsetX=0;editorOffsetY=0;
   zoomInput.value="1";
   document.getElementById("zoom-value").textContent="1.0x";
   drawEditorImage();
 }
-
 function clearImageEditor(){
-  editorImage=null;
-  editorZoom=1;
-  editorOffsetX=0;
-  editorOffsetY=0;
+  editorImage=null;editorZoom=1;editorOffsetX=0;editorOffsetY=0;
   document.getElementById("image-editor").classList.add("hidden");
   ctx.clearRect(0,0,imageCanvas.width,imageCanvas.height);
 }
-
 function removeSelectedImage(){
-  imageInput.value="";
-  clearImageEditor();
+  imageInput.value="";clearImageEditor();
 }
-
-/* ARRASTAR A IMAGEM */
-const canvasWrap=document.getElementById("canvas-wrap");
 
 canvasWrap.addEventListener("pointerdown",event=>{
   if(!editorImage)return;
-  dragging=true;
-  dragStartX=event.clientX;
-  dragStartY=event.clientY;
-  dragOriginX=editorOffsetX;
-  dragOriginY=editorOffsetY;
+  dragging=true;dragStartX=event.clientX;dragStartY=event.clientY;
+  dragOriginX=editorOffsetX;dragOriginY=editorOffsetY;
   canvasWrap.setPointerCapture(event.pointerId);
 });
-
 canvasWrap.addEventListener("pointermove",event=>{
   if(!dragging)return;
   const rect=canvasWrap.getBoundingClientRect();
-  const scaleX=imageCanvas.width/rect.width;
-  const scaleY=imageCanvas.height/rect.height;
-  editorOffsetX=dragOriginX+(event.clientX-dragStartX)*scaleX;
-  editorOffsetY=dragOriginY+(event.clientY-dragStartY)*scaleY;
+  editorOffsetX=dragOriginX+(event.clientX-dragStartX)*(imageCanvas.width/rect.width);
+  editorOffsetY=dragOriginY+(event.clientY-dragStartY)*(imageCanvas.height/rect.height);
   drawEditorImage();
 });
-
-function stopDragging(){dragging=false;}
+function stopDragging(){dragging=false}
 canvasWrap.addEventListener("pointerup",stopDragging);
 canvasWrap.addEventListener("pointercancel",stopDragging);
 canvasWrap.addEventListener("lostpointercapture",stopDragging);
 
-/* GERAR IMAGEM AJUSTADA */
 function createEditedImage(){
   return new Promise((resolve,reject)=>{
     imageCanvas.toBlob(blob=>{
@@ -690,26 +819,20 @@ async function addProduct(){
   const imageFile=imageInput.files[0];
 
   if(!name||!description||!Number.isFinite(price)||price<=0){
-    alert("Preencha nome, descrição e preço corretamente.");
-    return;
+    alert("Preencha nome, descrição e preço corretamente.");return;
   }
-
   if(imageFile&&!editorImage){
-    alert("Aguarde a imagem terminar de carregar no editor.");
-    return;
+    alert("Aguarde a imagem terminar de carregar no editor.");return;
   }
 
   const button=document.getElementById("add-product-btn");
-  button.disabled=true;
-  button.textContent="Cadastrando...";
-
+  button.disabled=true;button.textContent="Cadastrando...";
   let imageUrl=null;
 
   try{
     if(imageFile){
       button.textContent="Preparando imagem...";
       const editedBlob=await createEditedImage();
-
       button.textContent="Enviando imagem...";
       imageUrl=await uploadProductImage(editedBlob);
     }
@@ -729,20 +852,16 @@ async function addProduct(){
 
     await loadAdminProducts();
     renderAdmin();
-
     document.getElementById("new-name").value="";
     document.getElementById("new-price").value="";
     document.getElementById("new-desc").value="";
-    imageInput.value="";
-    clearImageEditor();
-
+    imageInput.value="";clearImageEditor();
     alert("Produto cadastrado com sucesso!");
   }catch(error){
     console.error("Erro ao cadastrar produto:",error);
     alert("Erro ao cadastrar produto: "+(error.message||"Tente novamente."));
   }finally{
-    button.disabled=false;
-    button.textContent="Adicionar produto";
+    button.disabled=false;button.textContent="Adicionar produto";
   }
 }
 
@@ -752,7 +871,6 @@ async function deleteProduct(id){
 
   const product=products.find(item=>String(item.id)===String(id));
   const {error}=await db.from("products").delete().eq("id",id);
-
   if(error){alert("Erro ao excluir produto: "+error.message);return;}
 
   if(product&&product.image_url){
@@ -765,9 +883,7 @@ async function deleteProduct(id){
       }
     }
   }
-
-  await loadAdminProducts();
-  renderAdmin();
+  await loadAdminProducts();renderAdmin();
 }
 
 function showAdminTab(id,button){
@@ -791,6 +907,7 @@ db.auth.onAuthStateChange((event,session)=>{
   if(event==="SIGNED_OUT")currentUser=null;
 });
 
+updateCartCount();
 loadProducts();
 </script>
 </body>
